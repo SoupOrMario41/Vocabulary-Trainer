@@ -1,4 +1,5 @@
-## Dokumentation und Planung
-
+Wiki
 - [Wiki](https://github.com/SoupOrMario41/Vocabulary-Trainer.git)
+
+Project
 - [GitHub Project](https://github.com/users/SoupOrMario41/projects/2)
