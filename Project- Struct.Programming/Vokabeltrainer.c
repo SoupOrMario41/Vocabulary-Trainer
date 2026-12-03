@@ -69,6 +69,21 @@ void showVocabulary(const char german[][40], const char english[][40], int amoun
     }
 }
 
+void addVocabulary(char german[][40], char english[][40], int *amount, int capacity)
+{
+    char input[40];
+
+    for(int i = 0; i < amount; i++)
+    {
+        if(input < amount)
+        {
+            printf("Enter your new vocabulary: \n");
+            scanf("%s", input);
+        }
+    }
+
+}
+
 int main()
 {
     // Tests fuer den Textvergleich
