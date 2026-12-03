@@ -3,3 +3,7 @@ Wiki
 
 Project
 - [GitHub Project](https://github.com/users/SoupOrMario41/projects/2)
+
+Lerntagebuch
+
+- [Lerntagebuch]https://github.com/SoupOrMario41/Vocabulary-Trainer/blob/main/Project-%20Struct.Programming/Lerntagebuch.md
