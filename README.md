@@ -10,4 +10,4 @@ Lerntagebuch
 
 Mermaid-Diagramm
 
--[Mermaid-Diagramm](https://github.com/SoupOrMario41/Vocabulary-Trainer/blob/main/Project-%20Struct.Programming/Algorithmus.md)
+- [Mermaid-Diagramm](https://github.com/SoupOrMario41/Vocabulary-Trainer/blob/main/Project-%20Struct.Programming/Algorithmus.md)
