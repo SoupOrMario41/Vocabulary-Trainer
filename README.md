@@ -7,3 +7,7 @@ Project
 Lerntagebuch
 
 - [Lerntagebuch](https://github.com/SoupOrMario41/Vocabulary-Trainer/blob/main/Project-%20Struct.Programming/Lerntagebuch.md)
+
+Mermaid-Diagramm
+
+-[Mermaid-Diagramm](https://github.com/SoupOrMario41/Vocabulary-Trainer/blob/main/Project-%20Struct.Programming/Algorithmus.md)
