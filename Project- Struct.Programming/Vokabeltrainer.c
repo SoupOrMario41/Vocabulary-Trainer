@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-// Wandelt einen Grossbuchstaben in einen Kleinbuchstaben um
+// Wandelt einen englischen Grossbuchstaben in einen Kleinbuchstaben um
 char lowerCase(char letter)
 {
     if (letter >= 'A' && letter <= 'Z')
@@ -11,11 +11,12 @@ char lowerCase(char letter)
     return letter;
 }
 
-// Vergleicht zwei Texte ohne Beachtung der Gross- und Kleinschreibung
+// Gibt 1 zurueck, wenn beide Texte ohne Beachtung der Gross-/Kleinschreibung gleich sind
 int sameAnswers(const char input[], const char solution[])
 {
     int i = 0;
 
+    // Zeichen fuer Zeichen vergleichen
     while (input[i] != '\0')
     {
         if (lowerCase(input[i]) != lowerCase(solution[i]))
@@ -25,7 +26,7 @@ int sameAnswers(const char input[], const char solution[])
         i++;
     }
 
-    // Pruefen, ob beide Texte gleich lang sind
+    // Pruefen, ob auch die Loesung hier endet
     if (solution[i] == '\0')
     {
         return 1;
@@ -34,7 +35,7 @@ int sameAnswers(const char input[], const char solution[])
     return 0;
 }
 
-// Fragt die Vokabeln ab und zaehlt richtige Antworten
+// Fragt alle Vokabeln ab und zaehlt die richtigen Antworten
 void vocabularyCheck(const char german[][40], const char english[][40], int amount)
 {
     char input[40];
@@ -60,7 +61,7 @@ void vocabularyCheck(const char german[][40], const char english[][40], int amou
     printf("Correct Answers: %d\n", correct);
 }
 
-// Zeigt alle Vokabelpaare an
+// Zeigt alle gespeicherten Vokabelpaare an
 void showVocabulary(const char german[][40], const char english[][40], int amount)
 {
     for (int i = 0; i < amount; i++)
@@ -69,35 +70,50 @@ void showVocabulary(const char german[][40], const char english[][40], int amoun
     }
 }
 
+// Fuegt ein Vokabelpaar hinzu und erhoeht die Anzahl
 void addVocabulary(char german[][40], char english[][40], int *amount, int capacity)
 {
-    char input[40];
-
-    for(int i = 0; i < amount; i++)
+    // Verhindert, dass ausserhalb der Arrays gespeichert wird
+    if (*amount >= capacity)
     {
-        if(input < amount)
-        {
-            printf("Enter your new vocabulary: \n");
-            scanf("%s", input);
-        }
+        printf("No more vocabulary can be added.\n");
+        return;
     }
 
+    // Das neue Paar kommt an die naechste freie Stelle
+    printf("Enter the German word: ");
+    if (scanf("%39s", german[*amount]) != 1)
+    {
+        printf("Invalid input.\n");
+        return;
+    }
+
+    printf("Enter the English word: ");
+    if (scanf("%39s", english[*amount]) != 1)
+    {
+        printf("Invalid input.\n");
+        return;
+    }
+
+    (*amount)++; // Der Pointer ermoeglicht, fixed_amount in main zu erhoehen
+    printf("Vocabulary added.\n");
 }
 
 int main()
 {
-    // Tests fuer den Textvergleich
+    // Voruebergehende Tests fuer sameAnswers: erwartet 1, 0, 0
     printf("%d\n", sameAnswers("Haus", "Haus"));
     printf("%d\n", sameAnswers("Haus", "Maus"));
     printf("%d\n", sameAnswers("Haus", "Hausboot"));
 
+    // Deutsche und englische Woerter stehen jeweils an derselben Position
     char german[50][40] = {"Haus", "Apfel", "Hund"};
     char english[50][40] = {"House", "Apple", "Dog"};
 
-    int fixed_amount = 3;
+    int fixed_amount = 3; // Anzahl der aktuell gespeicherten Vokabeln
     int choice = 1;
 
-    // Menü anzeigen, bis 0 eingegeben wird
+    // Menue wiederholen, bis 0 eingegeben wird
     while (choice != 0)
     {
         printf("\n====VOCABULARYTRAINER====\n");
@@ -107,12 +123,14 @@ int main()
         printf("0. Quit\n");
         printf("Your choice: ");
 
+        // Bei einer nicht lesbaren Zahl wird das Programm beendet
         if (scanf("%d", &choice) != 1)
         {
             printf("Invalid Input. Quit Program\n");
             break;
         }
 
+        // Fuehrt die Funktion passend zur Menueauswahl aus
         switch (choice)
         {
             case 1:
@@ -124,7 +142,7 @@ int main()
                 break;
 
             case 3:
-                printf("Add vocabulary\n");
+                addVocabulary(german, english, &fixed_amount, 50);
                 break;
 
             case 0:
