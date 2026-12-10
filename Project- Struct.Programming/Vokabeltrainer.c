@@ -1,6 +1,7 @@
 #include <stdio.h>
 
-// Wandelt einen englischen Grossbuchstaben in einen Kleinbuchstaben um
+// Wandelt einen englischen Grossbuchstaben in einen Kleinbuchstaben um.
+// Kleinbuchstaben und andere Zeichen bleiben unveraendert.
 char lowerCase(char letter)
 {
     if (letter >= 'A' && letter <= 'Z')
@@ -11,40 +12,44 @@ char lowerCase(char letter)
     return letter;
 }
 
-// Gibt 1 zurueck, wenn beide Texte ohne Beachtung der Gross-/Kleinschreibung gleich sind
+// Vergleicht zwei Texte ohne Beachtung der Gross- und Kleinschreibung.
+// Gibt 1 zurueck, wenn beide Texte gleich sind, sonst 0.
 int sameAnswers(const char input[], const char solution[])
 {
     int i = 0;
 
-    // Zeichen fuer Zeichen vergleichen
+    // Vergleicht beide Texte Zeichen fuer Zeichen
     while (input[i] != '\0')
     {
         if (lowerCase(input[i]) != lowerCase(solution[i]))
         {
-            return 0;
+            return 0; // Ein Zeichen ist verschieden
         }
         i++;
     }
 
-    // Pruefen, ob auch die Loesung hier endet
+    // Die Loesung muss ebenfalls an dieser Stelle zu Ende sein
     if (solution[i] == '\0')
     {
         return 1;
     }
 
-    return 0;
+    return 0; // Die Loesung ist laenger als die Eingabe
 }
 
-// Fragt alle Vokabeln ab und zaehlt die richtigen Antworten
+// Fragt alle Vokabeln ab und zaehlt die richtigen Antworten.
 void vocabularyCheck(const char german[][40], const char english[][40], int amount)
 {
     char input[40];
     int correct = 0;
 
+    // Geht jede gespeicherte Vokabel der Reihe nach durch
     for (int i = 0; i < amount; i++)
     {
         printf("Translate: %s\n", german[i]);
         printf("Your answer: ");
+
+        // Liest hoechstens 39 Zeichen ein, damit Platz fuer '\0' bleibt
         scanf("%39s", input);
 
         if (sameAnswers(input, english[i]))
@@ -61,7 +66,8 @@ void vocabularyCheck(const char german[][40], const char english[][40], int amou
     printf("Correct Answers: %d\n", correct);
 }
 
-// Zeigt alle gespeicherten Vokabelpaare an
+// Gibt alle deutschen und englischen Vokabelpaare aus.
+// Beide Woerter eines Paares haben denselben Array-Index.
 void showVocabulary(const char german[][40], const char english[][40], int amount)
 {
     for (int i = 0; i < amount; i++)
@@ -70,17 +76,19 @@ void showVocabulary(const char german[][40], const char english[][40], int amoun
     }
 }
 
-// Fuegt ein Vokabelpaar hinzu und erhoeht die Anzahl
+// Fuegt ein Vokabelpaar an der naechsten freien Array-Stelle hinzu.
+// amount ist ein Pointer, damit die Funktion die Anzahl in main veraendern kann.
 void addVocabulary(char german[][40], char english[][40], int *amount, int capacity)
 {
-    // Verhindert, dass ausserhalb der Arrays gespeichert wird
+    // *amount ist die aktuelle Anzahl der Vokabeln.
+    // Wenn sie die Kapazitaet erreicht hat, ist kein Platz mehr frei.
     if (*amount >= capacity)
     {
         printf("No more vocabulary can be added.\n");
         return;
     }
 
-    // Das neue Paar kommt an die naechste freie Stelle
+    // Das neue deutsche Wort kommt an die erste freie Position.
     printf("Enter the German word: ");
     if (scanf("%39s", german[*amount]) != 1)
     {
@@ -88,6 +96,7 @@ void addVocabulary(char german[][40], char english[][40], int *amount, int capac
         return;
     }
 
+    // Das englische Wort kommt an dieselbe Position wie das deutsche Wort.
     printf("Enter the English word: ");
     if (scanf("%39s", english[*amount]) != 1)
     {
@@ -95,25 +104,23 @@ void addVocabulary(char german[][40], char english[][40], int *amount, int capac
         return;
     }
 
-    (*amount)++; // Der Pointer ermoeglicht, fixed_amount in main zu erhoehen
+    // Erhoeht die Anzahl ueber den Pointer direkt in main.
+    // Danach kennt das Programm auch die neu gespeicherte Vokabel.
+    (*amount)++;
+
     printf("Vocabulary added.\n");
 }
 
 int main()
 {
-    // Voruebergehende Tests fuer sameAnswers: erwartet 1, 0, 0
-    printf("%d\n", sameAnswers("Haus", "Haus"));
-    printf("%d\n", sameAnswers("Haus", "Maus"));
-    printf("%d\n", sameAnswers("Haus", "Hausboot"));
-
-    // Deutsche und englische Woerter stehen jeweils an derselben Position
+    // Deutsche und englische Woerter eines Paares stehen am gleichen Index.
     char german[50][40] = {"Haus", "Apfel", "Hund"};
     char english[50][40] = {"House", "Apple", "Dog"};
 
-    int fixed_amount = 3; // Anzahl der aktuell gespeicherten Vokabeln
+    int fixed_amount = 3; // Aktuelle Anzahl der gespeicherten Vokabeln
     int choice = 1;
 
-    // Menue wiederholen, bis 0 eingegeben wird
+    // Zeigt das Menü wiederholt an, bis der Benutzer 0 eingibt.
     while (choice != 0)
     {
         printf("\n====VOCABULARYTRAINER====\n");
@@ -123,14 +130,14 @@ int main()
         printf("0. Quit\n");
         printf("Your choice: ");
 
-        // Bei einer nicht lesbaren Zahl wird das Programm beendet
+        // scanf gibt 1 zurueck, wenn eine Zahl erfolgreich eingelesen wurde.
         if (scanf("%d", &choice) != 1)
         {
             printf("Invalid Input. Quit Program\n");
             break;
         }
 
-        // Fuehrt die Funktion passend zur Menueauswahl aus
+        // Ruft je nach Menueauswahl die passende Funktion auf.
         switch (choice)
         {
             case 1:
@@ -142,6 +149,8 @@ int main()
                 break;
 
             case 3:
+                // &fixed_amount uebergibt die Adresse,
+                // damit addVocabulary die Anzahl veraendern kann.
                 addVocabulary(german, english, &fixed_amount, 50);
                 break;
 
