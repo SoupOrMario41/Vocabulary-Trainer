@@ -73,3 +73,35 @@ Nach dem Hauptmenü sollten drei feste Vokabelpaare in Arrays gespeichert und an
 - CSV-Speicherung, neue Vokabeln zur Laufzeit, Wiederholung falscher Antworten und adaptive Auswahl sind noch nicht umgesetzt.
 
 **Unterstützung:** ChatGPT half beim Erklären des Zeichenvergleichs und der Gross-/Kleinschreibung, gab Codegerüste und Beispiele für Hilfsfunktionen und prüfte Codeänderungen. Die vorgeschlagenen Teile wurden in den eigenen Programmstand übernommen und angepasst. Die Nutzung KI-generierter Beispiele muss weiterhin mit den Kursvorgaben und der Lehrperson abgeglichen werden.
+
+## Eintrag 3 – Vokabeln zur Laufzeit hinzufügen und heutiges Coaching
+
+**Datum:** 10.12.2026  
+**Zeitraum:** 05.12.–10.12.2026  
+**Coaching-Termin:** 10.12.2026  
+**Tatsächlicher Zeitaufwand:** noch ergänzen.
+
+### 1. Planung
+
+Die Vokabelverwaltung sollte erweitert werden, damit während der Programmausführung neue deutsche und englische Wörter eingegeben und anschließend angezeigt werden können. Beim heutigen Coaching soll der aktuelle Stand besprochen und das weitere Vorgehen festgelegt werden.
+
+### 2. Herausforderungen
+
+- Die Funktion zum Hinzufügen muss wissen, wie viele Vokabeln bereits gespeichert sind und ob im Array noch Platz ist.
+- Die Anzahl der gespeicherten Vokabeln muss in `main` aktualisiert werden, damit die Anzeige und der Vokabeltest auch die neuen Einträge berücksichtigen.
+- Beim Einsatz eines Pointers war zu unterscheiden, ob der Pointer selbst oder der Wert an seiner Adresse verändert wird.
+
+### 3. Lösungsansätze
+
+- `addVocabulary` erhält die Arrays, einen Pointer auf die aktuelle Anzahl und die maximale Kapazität.
+- Vor dem Einlesen wird geprüft, ob die Kapazität erreicht ist. Das neue deutsche und englische Wort werden an derselben nächsten freien Position abgelegt.
+- Mit `(*amount)++` wird nach erfolgreicher Eingabe die Anzahl an der ursprünglichen Variable in `main` erhöht. Die Klammern stellen sicher, dass der Wert und nicht die Pointer-Adresse erhöht wird.
+
+### 4. Ergebnisse
+
+- Die Funktion `addVocabulary` und der Menüpunkt zum Hinzufügen neuer Vokabeln wurden umgesetzt.
+- Ein neu eingegebenes Vokabelpaar erscheint anschließend in der Vokabelliste.
+- Die Wiederholung falsch beantworteter Wörter ist als nächster Umsetzungsschritt vorgesehen. CSV-Speicherung und adaptive Auswahl sind weiterhin offen.
+- Inhalt und Rückmeldungen des heutigen Coachings werden nach dem Termin ergänzt.
+
+**Unterstützung:** ChatGPT erklärte die Pointer-Übergabe, half beim Korrigieren der Kapazitätsprüfung und zeigte eine mögliche Umsetzung der Funktion. Die Nutzung dieser Unterstützung und der Beispielteile muss mit den Kursvorgaben und der Lehrperson abgeglichen werden.
