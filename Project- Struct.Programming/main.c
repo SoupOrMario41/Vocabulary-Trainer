@@ -1,9 +1,9 @@
-#include <stdio.h>        // fuer printf und scanf
+#include <stdio.h>        // für printf und scanf
 #include "vocabulary.h"   // struct Vocabulary und die Vokabel-Funktionen
 
 int main()
 {
-    // Liste mit Platz fuer MAX_VOCAB Paare, die ersten drei sind schon gefuellt
+    // Liste mit Platz fuer MAX_VOCAB Paare, die ersten drei sind schon gefüllt
     Vocabulary list[MAX_VOCAB] = {
         {"Haus", "House"},
         {"Apfel", "Apple"},
@@ -11,9 +11,9 @@ int main()
     };
 
     int amount = 3; // Anzahl der aktuell gespeicherten Vokabeln
-    int choice = 1; // Menuewahl (1, damit die Schleife startet)
+    int choice = 1; // Menüwahl (1, damit die Schleife startet)
 
-    // Menue wiederholen, bis 0 eingegeben wird
+    // Menü wiederholen, bis 0 eingegeben wird
     while (choice != 0)
     {
         printf("\n====VOCABULARYTRAINER====\n");
@@ -41,7 +41,7 @@ int main()
                 break;
 
             case 3:
-                // &amount: Adresse uebergeben, damit die Anzahl geaendert werden kann
+                // &amount: Adresse uebergeben, damit die Anzahl geändert werden kann
                 addVocabulary(list, &amount, MAX_VOCAB);
                 break;
 
@@ -50,7 +50,7 @@ int main()
                 break;
 
             default:
-                // Zahl ist keine gueltige Menueoption
+                // Zahl ist keine gültige Menüoption
                 printf("This menu does not exist.\n");
                 break;
         }

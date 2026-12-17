@@ -12,7 +12,6 @@
 **Datum:** 25.11.2026  
 **Zeitraum:** Projektstart bis 25.11.2026  
 **Coaching-Termin:** 26.11.2026  
-**Tatsächlicher Zeitaufwand:** noch ergänzen.
 
 ### 1. Planung
 
@@ -45,7 +44,6 @@ Ein geeignetes Thema auswählen, die Anforderungen prüfen und das Projekt mit G
 
 **Datum:** 03.12.2026  
 **Zeitraum:** 30.11.–02.12.2026  
-**Tatsächlicher Zeitaufwand:** noch ergänzen.
 
 ### 1. Planung
 
@@ -79,7 +77,6 @@ Nach dem Hauptmenü sollten drei feste Vokabelpaare in Arrays gespeichert und an
 **Datum:** 10.12.2026  
 **Zeitraum:** 05.12.–10.12.2026  
 **Coaching-Termin:** 10.12.2026  
-**Tatsächlicher Zeitaufwand:** noch ergänzen.
 
 ### 1. Planung
 
@@ -105,3 +102,39 @@ Die Vokabelverwaltung sollte erweitert werden, damit während der Programmausfü
 - Inhalt und Rückmeldungen des heutigen Coachings werden nach dem Termin ergänzt.
 
 **Unterstützung:** ChatGPT erklärte die Pointer-Übergabe, half beim Korrigieren der Kapazitätsprüfung und zeigte eine mögliche Umsetzung der Funktion. Die Nutzung dieser Unterstützung und der Beispielteile muss mit den Kursvorgaben und der Lehrperson abgeglichen werden.
+
+## Eintrag 4 – Eingabeprüfung: nur Buchstaben erlaubt
+
+**Datum:** 17.12.2026  
+**Zeitraum:** 11.12.–17.12.2026  
+
+### 1. Planung
+
+Die Eingabe neuer Vokabeln sollte abgesichert werden, damit keine Ziffern oder Sonderzeichen gespeichert werden können. Die Lösung sollte ohne zusätzliche Bibliotheken (nur `stdio.h`) auskommen. Außerdem sollten offene Verständnisfragen zu `for(;;)`, Rückgabewerten, `scanf` und `static` geklärt werden.
+
+### 2. Herausforderungen
+
+- Unklar war, was `for(;;)` bedeutet und wann `return 0`, `return 1` und `return -1` verwendet werden. Bei Erfolg/Fehler-Funktionen und `main` bedeutet `0` Erfolg, bei Ja/Nein-Funktionen bedeutet `0` falsch und `1` wahr.
+- `scanf(...) != 1` blieb unverständlich: `scanf` gibt die Anzahl erfolgreich eingelesener Werte zurück, der Vergleich erkennt also fehlgeschlagenes Einlesen.
+- `%39s` nimmt auch Ziffern und Sonderzeichen an, sie wurden daher nicht als Fehler erkannt.
+- Ohne `ctype.h` konnte `isdigit` nicht verwendet werden.
+- Ein reines Ziffernverbot ließ weiterhin Punkte und andere Sonderzeichen zu. Ein reines Buchstabenverbot lehnt aber deutsche Umlaute ab.
+- Die Abfrage in `vocabularyCheck` las die Antwort noch ohne Prüfung ein. Hilfsfunktionen müssen im Code oberhalb ihrer Verwendung stehen.
+
+### 3. Lösungsansätze
+
+- Zuerst wurde `containsDigit` mit dem ASCII-Bereichsvergleich `text[i] >= '0' && text[i] <= '9'` umgesetzt. Weil das Sonderzeichen nicht abdeckt, wurde die Logik umgedreht.
+- `onlyLetters` erlaubt nur Zeichen, die Klein- oder Großbuchstaben (`a`–`z`, `A`–`Z`) sind. Umlaute werden als UTF-8-Bytes mit Wert über 127 zugelassen. Der Cast `(unsigned char)` ist nötig, weil `char` sonst negative Werte haben kann und der Vergleich nie zutreffen würde.
+- `readWord` liest ein Wort mit `scanf("%39s", ...)` ein und fragt in einer Endlosschleife `for(;;)` so lange nach, bis `onlyLetters` die Eingabe akzeptiert. Nur wenn das Einlesen selbst scheitert, gibt sie `0` zurück.
+- `addVocabulary` und `vocabularyCheck` verwenden jetzt beide `readWord`. Dadurch ist die Prüfung an einer Stelle gepflegt und doppelter Code entfällt.
+- `onlyLetters` und `readWord` sind `static`, da sie nur interne Hilfsfunktionen in `vocabulary.c` sind. Die `vocabulary.h` blieb daher unverändert.
+
+### 4. Ergebnisse
+
+- Beim Hinzufügen neuer Vokabeln und bei der Antwort im Vokabeltest werden Ziffern und Sonderzeichen abgelehnt, der Benutzer wird erneut gefragt.
+- `checkStrings` (Vergleich ohne Beachtung der Groß-/Kleinschreibung) wurde auf Logik und Randfälle (kürzere und längere Lösung) geprüft und als korrekt eingestuft.
+- Offen: Eine systematische Testreihe (Ziffern, Punkte, Umlaute, leere Eingabe, zu lange Wörter) ist noch zu dokumentieren. Die feste Zahl `39` in `%39s` hängt von `MAX_WORD` ab und muss bei Änderungen angepasst werden. Der Dateiname `strings.h` könnte mit der Standard-Header-Datei `<strings.h>` verwechselt werden und sollte eventuell umbenannt werden.
+- Wiederholung falscher Antworten, CSV-Speicherung und adaptive Auswahl sind weiterhin nicht umgesetzt.
+- Inhalt und Rückmeldungen des Coachings vom 10.12. noch ergänzen.
+
+**Unterstützung:** Claude (Anthropic) erklärte `for(;;)`, Rückgabewerte, `scanf`, `unsigned char` und `static`, schlug die Lösung mit `onlyLetters` und `readWord` vor und lieferte die angepasste Datei `vocabulary.c`. Die Nutzung dieser Unterstützung und der Beispielteile muss weiterhin mit den Kursvorgaben und der Lehrperson abgeglichen werden.

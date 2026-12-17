@@ -2,10 +2,9 @@
 #include "vocabulary.h"   // eigene Header-Datei (struct, Konstanten, Deklarationen)
 #include "strings.h"      // fuer checkStrings
 
-// Prueft, ob der Text NUR aus Buchstaben besteht (a-z, A-Z).
-// Umlaute werden als Bytes mit Wert ueber 127 gespeichert (UTF-8)
-// und deshalb ebenfalls erlaubt.
-// Gibt 1 zurueck, wenn alles in Ordnung ist, sonst 0.
+// Prüft, ob der Text NUR aus Buchstaben besteht (a-z, A-Z).
+// Umlaute werden als Bytes mit Wert über 127 gespeichert (UTF-8)
+// Gibt 1 zurück, wenn alles in Ordnung ist, sonst 0.
 // "static": die Funktion wird nur in dieser Datei benutzt.
 static int onlyLetters(const char text[])
 {
@@ -17,14 +16,14 @@ static int onlyLetters(const char text[])
 
         if (!isLower && !isUpper && !isUmlaut)
         {
-            return 0; // ungueltiges Zeichen gefunden
+            return 0; // ungültiges Zeichen gefunden
         }
     }
     return 1; // nur Buchstaben
 }
 
 // Liest ein Wort nur mit Buchstaben ein. Fragt so lange nach, bis die Eingabe passt.
-// Gibt 1 zurueck bei Erfolg, 0 wenn das Einlesen gar nicht moeglich war.
+// Gibt 1 zurück bei Erfolg, 0 wenn das Einlesen gar nicht möglich war.
 static int readWord(const char prompt[], char word[])
 {
     for (;;) // Endlosschleife, wird mit return verlassen
@@ -37,7 +36,7 @@ static int readWord(const char prompt[], char word[])
 
         if (onlyLetters(word))
         {
-            return 1; // gueltiges Wort
+            return 1; // gültiges Wort
         }
 
         printf("Only letters allowed, try again.\n");
@@ -45,7 +44,7 @@ static int readWord(const char prompt[], char word[])
 }
 
 // Zeigt alle gespeicherten Vokabelpaare an.
-// "const": die Funktion darf die Liste nur lesen, nicht veraendern.
+// "const": die Funktion darf die Liste nur lesen, nicht verändern.
 void showVocabulary(const Vocabulary list[], int amount)
 {
     // Jedes Paar von Index 0 bis amount-1 ausgeben
@@ -55,11 +54,11 @@ void showVocabulary(const Vocabulary list[], int amount)
     }
 }
 
-// Fragt alle Vokabeln ab und zaehlt die richtigen Antworten
+// Fragt alle Vokabeln ab und zählt die richtigen Antworten
 void vocabularyCheck(const Vocabulary list[], int amount)
 {
     char input[MAX_WORD]; // hier wird die Antwort des Benutzers gespeichert
-    int correct = 0;      // Zaehler fuer richtige Antworten
+    int correct = 0;      // Zähler fuer richtige Antworten
 
     for (int i = 0; i < amount; i++)
     {
@@ -72,11 +71,11 @@ void vocabularyCheck(const Vocabulary list[], int amount)
             return;
         }
 
-        // Antwort mit der englischen Loesung vergleichen
+        // Antwort mit der englischen Lösung vergleichen
         if (checkStrings(input, list[i].english))
         {
             printf("Correct!\n");
-            correct++; // richtige Antwort mitzaehlen
+            correct++; // richtige Antwort mitzählen
         }
         else
         {
@@ -88,8 +87,8 @@ void vocabularyCheck(const Vocabulary list[], int amount)
     printf("Correct Answers: %d\n", correct);
 }
 
-// Fuegt ein Vokabelpaar hinzu und erhoeht die Anzahl.
-// "amount" ist ein Pointer, damit die Funktion die Anzahl in main aendern kann.
+// Fügt ein Vokabelpaar hinzu und erhöht die Anzahl.
+// "amount" ist ein Pointer, damit die Funktion die Anzahl in main ändern kann.
 void addVocabulary(Vocabulary list[], int *amount, int capacity)
 {
     // Liste voll? Dann nicht ausserhalb des Speichers schreiben
@@ -99,7 +98,7 @@ void addVocabulary(Vocabulary list[], int *amount, int capacity)
         return;
     }
 
-    // Das neue Paar kommt an die naechste freie Stelle (Index = *amount)
+    // Das neue Paar kommt an die nächste freie Stelle (Index = *amount)
     if (!readWord("Enter the German word: ", list[*amount].german))
     {
         printf("Invalid input.\n");
@@ -112,6 +111,6 @@ void addVocabulary(Vocabulary list[], int *amount, int capacity)
         return;
     }
 
-    (*amount)++; // Klammern noetig: erhoeht den Wert, nicht den Pointer
+    (*amount)++; // Klammern nötig: erhöht den Wert, nicht den Pointer
     printf("Vocabulary added.\n");
 }

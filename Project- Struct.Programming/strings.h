@@ -4,7 +4,7 @@
 // Wandelt einen Grossbuchstaben in einen Kleinbuchstaben um
 char lowerCase(char letter);
 
-// Gibt 1 zurueck, wenn beide Texte ohne Beachtung der Gross-/Kleinschreibung gleich sind, sonst 0
+// Gibt 1 zurück, wenn beide Texte ohne Beachtung der Gross-/Kleinschreibung gleich sind, sonst 0
 int checkStrings(const char input[], const char solution[]);
 
 #endif
