@@ -1,10 +1,9 @@
-#include <stdio.h>        // fuer printf und scanf
+#include <stdio.h>        // für printf und scanf
 #include "vocabulary.h"   // eigene Header-Datei (struct, Konstanten, Deklarationen)
-#include "strings.h"      // fuer checkStrings
+#include "strings.h"      // für checkStrings
 
 // Prüft, ob der Text NUR aus Buchstaben besteht (a-z, A-Z).
 // Umlaute werden als Bytes mit Wert über 127 gespeichert (UTF-8)
-// Gibt 1 zurück, wenn alles in Ordnung ist, sonst 0.
 // "static": die Funktion wird nur in dieser Datei benutzt.
 static int onlyLetters(const char text[])
 {
@@ -43,6 +42,32 @@ static int readWord(const char prompt[], char word[])
     }
 }
 
+// Fragt ein einzelnes Wort ab.
+// Rückgabe: 1 = richtig, 0 = falsch, -1 = Eingabe nicht möglich (Fehler).
+// "entry" ist ein Pointer auf ein Vokabelpaar, Zugriff auf die Felder mit "->".
+static int askWord(const Vocabulary *entry)
+{
+    char input[MAX_WORD]; // hier wird die Antwort des Benutzers gespeichert
+
+    printf("Translate: %s\n", entry->german);
+
+    // Antwort einlesen (nur Buchstaben erlaubt)
+    if (!readWord("Your answer: ", input))
+    {
+        return -1; // Einlesen nicht möglich
+    }
+
+    // Antwort mit der englischen Lösung vergleichen
+    if (checkStrings(input, entry->english))
+    {
+        printf("Correct!\n");
+        return 1;
+    }
+
+    printf("Wrong!\n");
+    return 0;
+}
+
 // Zeigt alle gespeicherten Vokabelpaare an.
 // "const": die Funktion darf die Liste nur lesen, nicht verändern.
 void showVocabulary(const Vocabulary list[], int amount)
@@ -54,37 +79,72 @@ void showVocabulary(const Vocabulary list[], int amount)
     }
 }
 
-// Fragt alle Vokabeln ab und zählt die richtigen Antworten
+// Fragt alle Vokabeln ab, zählt die richtigen Antworten und
+// wiederholt danach die falsch beantworteten Wörter, bis alle richtig sind.
 void vocabularyCheck(const Vocabulary list[], int amount)
 {
-    char input[MAX_WORD]; // hier wird die Antwort des Benutzers gespeichert
-    int correct = 0;      // Zähler fuer richtige Antworten
+    int wrong[MAX_VOCAB]; // Indizes der falsch beantworteten Wörter
+    int wrongCount = 0;   // Anzahl der falsch beantworteten Wörter
+    int correct = 0;      // Zähler für richtige Antworten (nur erste Runde)
 
+    // Runde 1: alle Wörter abfragen
     for (int i = 0; i < amount; i++)
     {
-        printf("Translate: %s\n", list[i].german);
+        int result = askWord(&list[i]);
 
-        // Antwort einlesen (nur Buchstaben erlaubt)
-        if (!readWord("Your answer: ", input))
+        if (result == -1)
         {
             printf("Invalid input.\n");
             return;
         }
 
-        // Antwort mit der englischen Lösung vergleichen
-        if (checkStrings(input, list[i].english))
+        if (result == 1)
         {
-            printf("Correct!\n");
             correct++; // richtige Antwort mitzählen
         }
         else
         {
-            printf("Wrong!\n");
+            wrong[wrongCount] = i; // Index des falschen Wortes merken
+            wrongCount++;
         }
     }
 
-    // Ergebnis am Ende ausgeben
-    printf("Correct Answers: %d\n", correct);
+    // Ergebnis der ersten Runde ausgeben
+    printf("Correct Answers: %d of %d\n", correct, amount);
+
+    // Wiederholungsrunden: so lange, bis kein Wort mehr falsch ist
+    while (wrongCount > 0)
+    {
+        printf("\nRepeat wrong words (%d left):\n", wrongCount);
+
+        int stillCount = 0; // Anzahl der Wörter, die wieder falsch waren
+
+        for (int k = 0; k < wrongCount; k++)
+        {
+            int result = askWord(&list[wrong[k]]);
+
+            if (result == -1)
+            {
+                printf("Invalid input.\n");
+                return;
+            }
+
+            if (result == 0)
+            {
+                // Wieder falsch: bleibt in der Liste.
+                // Sicher in derselben Liste, weil stillCount <= k gilt.
+                wrong[stillCount] = wrong[k];
+                stillCount++;
+            }
+        }
+
+        wrongCount = stillCount; // nächste Runde mit den verbleibenden Wörtern
+    }
+
+    if (amount > 0)
+    {
+        printf("All words answered correctly!\n");
+    }
 }
 
 // Fügt ein Vokabelpaar hinzu und erhöht die Anzahl.
